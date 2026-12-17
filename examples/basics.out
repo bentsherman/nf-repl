@@ -1,0 +1,29 @@
+[2, 4, 6]
+[3, 5, 7]
+2
+4
+6
+[2, 4, 6]
+5
+10
+12
+1
+Error snippet:1:1: `x` is not defined
+│   1 | x
+╰     | ^
+
+[200, 400, 600]
+ERROR ~ Division by zero (snippet line 1)
+[2, 4, 6]
+Warn  snippet:1:8: Operator `branch` is discouraged from use with static typing
+│   1 | r = ch.branch { n -> small: n < 3 ; big: true }
+╰     |        ^^^^^^
+
+[small:[2], big:[4, 6]]
+[40, 60]
+[a.txt, b.txt]
+2
+hello
+hello
+1
+hello

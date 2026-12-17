@@ -1,0 +1,12 @@
+# Ignore Gradle project-specific cache directory
+.gradle
+.idea
+.nextflow*
+gradle.properties
+
+# Ignore Gradle build output directory
+build
+evals
+work
+results
+.venv

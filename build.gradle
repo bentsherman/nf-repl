@@ -1,0 +1,23 @@
+plugins {
+    id 'io.nextflow.nextflow-plugin' version '1.0.0-beta.17'
+}
+
+version = file('VERSION').text.trim()
+
+dependencies {
+    // the exec terminal provider (stty) is used, so native libraries are not needed
+    implementation('org.jline:jline-reader:3.30.17') {
+        exclude group: 'org.jline', module: 'jline-native'
+    }
+    implementation('org.jline:jline-terminal:3.30.17') {
+        exclude group: 'org.jline', module: 'jline-native'
+    }
+}
+
+nextflowPlugin {
+    nextflowVersion = '26.10.2'
+
+    provider = 'nextflow'
+    className = 'nextflow.repl.ReplPlugin'
+    extensionPoints = []
+}

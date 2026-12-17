@@ -1,0 +1,41 @@
+[1, 2, 3]
+Warn  snippet:1:17: Unrecognized method `toUpperCase` for type Integer
+│   1 | ch.map { n -> n.toUpperCase() }
+╰     |                 ^^^^^^^^^^^
+
+ERROR ~ Unknown method invocation `toUpperCase` on Integer type (snippet line 1)
+5
+10
+Warn  snippet:1:16: Unrecognized method `toUpperCase` for type Integer
+│   1 | w.map { n -> n.toUpperCase() }
+╰     |                ^^^^^^^^^^^
+
+ERROR ~ Unknown method invocation `toUpperCase` on Integer type (snippet line 1)
+Warn  snippet:1:4: Unrecognized method `set` for type Channel<Integer>
+│   1 | ch.set { y }
+╰     |    ^^^
+
+ERROR ~ Operator `set` is not supported in typed workflows -- use an assignment instead (snippet line 1)
+Warn  snippet:1:12: List expression has inconsistent element types -- some elements have type Integer while others have type String
+│   1 | channel.of([1, 'a'], [1, 'b'], [2, 'c']).groupBy()
+╰     |            ^^^^^^^^
+
+Warn  snippet:1:22: List expression has inconsistent element types -- some elements have type Integer while others have type String
+│   1 | channel.of([1, 'a'], [1, 'b'], [2, 'c']).groupBy()
+╰     |                      ^^^^^^^^
+
+Warn  snippet:1:32: List expression has inconsistent element types -- some elements have type Integer while others have type String
+│   1 | channel.of([1, 'a'], [1, 'b'], [2, 'c']).groupBy()
+╰     |                                ^^^^^^^^
+
+[[1, [a, b]], [2, [c]]]
+Error snippet:1:1: Script declarations are not supported in the REPL -- only statements are allowed
+│   1 | nextflow.enable.types = true
+╰     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error snippet:1:1: Script declarations are not supported in the REPL -- only statements are allowed
+│   1 | process hello {
+│     | ^^^^^^^^^^^^^^^
+│   2 |     script:
+│   3 |     'echo hello'
+╰   4 | }
