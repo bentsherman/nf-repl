@@ -27,6 +27,8 @@ import org.jline.reader.Parser
 import org.jline.reader.UserInterruptException
 import org.jline.terminal.Terminal
 import org.jline.terminal.TerminalBuilder
+import org.jline.utils.AttributedString
+import org.jline.utils.AttributedStyle
 
 /**
  * Interactive console for the REPL, with multi-line editing
@@ -50,12 +52,15 @@ class ReplConsole {
         // cancel the running snippet on Ctrl+C
         terminal.handle(Terminal.Signal.INT, { Terminal.Signal sig -> runner.interrupt() } as Terminal.SignalHandler)
 
+        final color = useColor(terminal)
+        final prompt = styled(PROMPT, color, terminal)
+
         final reader = LineReaderBuilder.builder()
             .terminal(terminal)
             .appName('nextflow')
             .parser(new SnippetParser())
             .variable(LineReader.HISTORY_FILE, Const.APP_HOME_DIR.resolve('repl-history'))
-            .variable(LineReader.SECONDARY_PROMPT_PATTERN, CONTINUATION_PROMPT)
+            .variable(LineReader.SECONDARY_PROMPT_PATTERN, styled(CONTINUATION_PROMPT, color, terminal))
             .option(LineReader.Option.DISABLE_EVENT_EXPANSION, true)
             .option(LineReader.Option.INSERT_TAB, true)
             .build()
@@ -66,7 +71,7 @@ class ReplConsole {
             while( true ) {
                 String source = null
                 try {
-                    source = reader.readLine(PROMPT)
+                    source = reader.readLine(prompt)
                 }
                 catch( UserInterruptException e ) {
                     // discard the current input
@@ -84,6 +89,16 @@ class ReplConsole {
             reader.getHistory().save()
             terminal.close()
         }
+    }
+
+    private static boolean useColor(Terminal terminal) {
+        return !System.getenv('NO_COLOR') && terminal.getType() != Terminal.TYPE_DUMB && terminal.getType() != Terminal.TYPE_DUMB_COLOR
+    }
+
+    private static String styled(String text, boolean color, Terminal terminal) {
+        if( !color )
+            return text
+        return new AttributedString(text, AttributedStyle.BOLD.foreground(AttributedStyle.MAGENTA)).toAnsi(terminal)
     }
 
     /**
