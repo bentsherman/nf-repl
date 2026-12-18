@@ -113,6 +113,12 @@ class ReplCompilerTest extends Specification {
         'channel.of(1).map { n ->'          | true
         'channel.of(1).map { n ->\n n * 2'  | true
         'channel.of(1, 2'                   | true
+        'ch = channel.of(1, 2, 3).map {'    | true
+        'ch.map {\n n -> n * 2'             | true
+        'x = [\n 1,'                        | true
+        'x = """\nabc'                     | true
+        'x = "${y'                          | true
+        'channel.of(1) }'                   | false
         'x = "abc'                          | true
         'channel.of(1).map { n -> n * 2 }'  | false
         'x = 1 +* 2'                        | false

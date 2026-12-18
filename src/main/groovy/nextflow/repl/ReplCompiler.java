@@ -39,7 +39,9 @@ import nextflow.script.control.ScriptToGroovyVisitor;
 import nextflow.script.control.StripTypesVisitor;
 import nextflow.script.control.TypeCheckingVisitor;
 import nextflow.script.control.TypeError;
+import nextflow.script.parser.ScriptLexer;
 import nextflow.script.parser.ScriptParserPluginFactory;
+import org.antlr.v4.runtime.CharStreams;
 import nextflow.script.types.TypeCheckingUtils;
 import org.codehaus.groovy.ast.ClassHelper;
 import org.codehaus.groovy.ast.ClassNode;
@@ -184,6 +186,8 @@ public class ReplCompiler {
     }
 
     static boolean isIncomplete(List<SyntaxErrorMessage> errors, String text) {
+        if( !errors.isEmpty() && hasUnclosedDelimiters(text) )
+            return true;
         var lines = text.lines().toList();
         var lastLine = lines.size();
         var lastColumn = lines.isEmpty() ? 0 : lines.get(lines.size() - 1).length();
@@ -195,6 +199,23 @@ public class ReplCompiler {
                 return true;
         }
         return false;
+    }
+
+    /**
+     * Determine whether the text ends inside an unclosed bracket or string,
+     * using the lexer mode stack.
+     */
+    static boolean hasUnclosedDelimiters(String text) {
+        var lexer = new ScriptLexer(CharStreams.fromString(text));
+        lexer.removeErrorListeners();
+        try {
+            while( lexer.nextToken().getType() != org.antlr.v4.runtime.Token.EOF ) {}
+        }
+        catch( RuntimeException e ) {
+            // unmatched closing bracket
+            return false;
+        }
+        return !lexer._modeStack.isEmpty();
     }
 
     private static List<SyntaxErrorMessage> errorsOf(CompilationUnit unit) {
