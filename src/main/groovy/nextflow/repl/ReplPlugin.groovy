@@ -35,6 +35,14 @@ class ReplPlugin extends BasePlugin implements PluginExecAware {
         super(wrapper)
     }
 
+    /**
+     * Run the REPL by default, i.e. `nextflow plugin nf-repl`.
+     * Only used by Nextflow versions that support default commands.
+     */
+    String getDefaultCommand() {
+        return COMMAND
+    }
+
     @Override
     int exec(String pluginId, String cmd, List<String> args) {
         return exec(pluginId, cmd, args, [:])
@@ -42,8 +50,10 @@ class ReplPlugin extends BasePlugin implements PluginExecAware {
 
     @Override
     int exec(String pluginId, String cmd, List<String> args, Map config) {
-        if( cmd != COMMAND )
-            throw new AbortOperationException("Invalid command '$pluginId:$cmd' -- usage: nextflow plugin ${pluginId}${CMD_SEP}${COMMAND}")
+        if( cmd != COMMAND ) {
+            final reason = cmd ? "Invalid command '${pluginId}${CMD_SEP}${cmd}'" : "Missing command"
+            throw new AbortOperationException("${reason} -- usage: nextflow plugin ${pluginId}${CMD_SEP}${COMMAND}")
+        }
         return new ReplCommand(config, args).run()
     }
 
