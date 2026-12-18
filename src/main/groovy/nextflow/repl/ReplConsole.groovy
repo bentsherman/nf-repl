@@ -55,7 +55,7 @@ class ReplConsole {
         final color = useColor(terminal)
         final prompt = styled(PROMPT, color, terminal)
 
-        final reader = LineReaderBuilder.builder()
+        final builder = LineReaderBuilder.builder()
             .terminal(terminal)
             .appName('nextflow')
             .parser(new SnippetParser())
@@ -63,7 +63,9 @@ class ReplConsole {
             .variable(LineReader.SECONDARY_PROMPT_PATTERN, styled(CONTINUATION_PROMPT, color, terminal))
             .option(LineReader.Option.DISABLE_EVENT_EXPANSION, true)
             .option(LineReader.Option.INSERT_TAB, true)
-            .build()
+        if( color )
+            builder.highlighter(new ReplHighlighter())
+        final reader = builder.build()
 
         try {
             terminal.writer().println("Nextflow REPL -- type :exit or press Ctrl+D to quit")
