@@ -211,8 +211,8 @@ public class ReplCompiler {
         try {
             while( lexer.nextToken().getType() != org.antlr.v4.runtime.Token.EOF ) {}
         }
-        catch( RuntimeException e ) {
-            // unmatched closing bracket
+        catch( RuntimeException | AssertionError e ) {
+            // invalid input (e.g. unmatched closing bracket or unexpected character)
             return false;
         }
         return !lexer._modeStack.isEmpty();

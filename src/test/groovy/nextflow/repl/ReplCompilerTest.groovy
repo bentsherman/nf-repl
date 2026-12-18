@@ -118,6 +118,8 @@ class ReplCompilerTest extends Specification {
         'x = [\n 1,'                        | true
         'x = """\nabc'                     | true
         'x = "${y'                          | true
+        "x = 'abc"                          | false
+        'x = 1 # 2'                         | false
         'channel.of(1) }'                   | false
         'x = "abc'                          | true
         'channel.of(1).map { n -> n * 2 }'  | false
