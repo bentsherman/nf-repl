@@ -41,6 +41,9 @@ class ReplConsole {
 
     static private final String CONTINUATION_PROMPT = '... '
 
+    // how long to show the matching bracket when a closing bracket is typed (default: 500 ms)
+    static private final long BLINK_MATCHING_PAREN_MILLIS = 150
+
     private ReplRunner runner
 
     ReplConsole(ReplRunner runner) {
@@ -61,6 +64,7 @@ class ReplConsole {
             .parser(new SnippetParser())
             .variable(LineReader.HISTORY_FILE, Const.APP_HOME_DIR.resolve('repl-history'))
             .variable(LineReader.SECONDARY_PROMPT_PATTERN, styled(CONTINUATION_PROMPT, color, terminal))
+            .variable(LineReader.BLINK_MATCHING_PAREN, BLINK_MATCHING_PAREN_MILLIS)
             .option(LineReader.Option.DISABLE_EVENT_EXPANSION, true)
             .option(LineReader.Option.INSERT_TAB, true)
         if( color )
